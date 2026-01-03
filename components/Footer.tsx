@@ -1,6 +1,6 @@
 export default function Footer() {
     return (
-      <footer className="bg-gray-100 text-darkText py-6 mt-12">
+      <footer className=" text-darkText py-6 mt-12" style={{ backgroundColor: "black" }}>
         <div className="container mx-auto text-center">
           <p>© {new Date().getFullYear()} United BTPO. All rights reserved.</p>
         </div>

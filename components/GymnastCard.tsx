@@ -1,4 +1,5 @@
 import { Gymnast } from "../types/gymnast";
+import { motion } from "framer-motion";
 
 export default function GymnastCard({
   gymnast,
@@ -8,14 +9,18 @@ export default function GymnastCard({
   onClick: () => void;
 }) {
   return (
-    <div
-      className="border border-gray-200 rounded-xl bg-white shadow-sm hover:shadow-md transition cursor-pointer p-4 text-center"
+    <motion.div
+      layoutId={`${gymnast.firstName}-${gymnast.lastName}`} // connects card → modal
       onClick={onClick}
+      className="rounded-xl shadow-md cursor-pointer p-4 transition transform hover:scale-105"
+      style={{ backgroundColor: "#ecd100" }}
+      whileHover={{ scale: 1.05, boxShadow: "0 15px 30px rgba(0,0,0,0.2)" }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
     >
-      <h3 className="text-lg font-semibold text-gray-800">
-        {gymnast.lastName}, {gymnast.firstName}
+      <h3 className="text-lg font-bold text-gray-900 text-center">
+        {gymnast.firstName} {gymnast.lastName}
       </h3>
-      <p className="text-sm text-gray-500">Level {gymnast.level}</p>
-    </div>
+      <p className="text-gray-800 text-center mt-1">Level {gymnast.level}</p>
+    </motion.div>
   );
 }

@@ -1,77 +1,82 @@
 "use client";
 
-import { Gymnast } from "../types/gymnast";
-import { Mail, Phone, Users, X } from "lucide-react";
+import { X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function GymnastModal({
   gymnast,
   onClose,
 }: {
-  gymnast: Gymnast;
+  gymnast: any;
   onClose: () => void;
 }) {
+  if (!gymnast) return null;
+
   return (
     <AnimatePresence>
-      {gymnast && (
+      <motion.div
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/70"
+        onClick={onClose}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+      >
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
-          onClick={onClose}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          layoutId={`${gymnast.firstName}-${gymnast.lastName}`} // shared layout
+          className="relative rounded-2xl shadow-2xl max-w-3xl w-full p-8 overflow-y-auto"
+          style={{ backgroundColor: "#ecd100" }}
+          onClick={(e) => e.stopPropagation()}
+          initial={{ scale: 0.8 }}
+          animate={{ scale: 1 }}
+          exit={{ scale: 0.8 }}
+          transition={{ duration: 0.3 }}
         >
-          <motion.div
-            className="bg-white rounded-xl shadow-lg max-w-lg w-full p-6 relative"
-            onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside
-            initial={{ scale: 0.8, opacity: 0, y: 50 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.8, opacity: 0, y: 50 }}
-            transition={{ type: "spring", stiffness: 200, damping: 20 }}
+          {/* Close button */}
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 text-gray-900 hover:text-gray-700 font-bold"
           >
-            {/* Close button */}
-            <button
-              onClick={onClose}
-              className="absolute top-3 right-3 text-gray-500 hover:text-gray-800"
-            >
-              <X size={20} />
-            </button>
+            <X size={28} />
+          </button>
 
-            {/* Header */}
-            <h2 className="text-2xl font-bold text-gray-800 mb-4">
+          {/* Header */}
+          <div className="border-b pb-4 mb-6">
+            <h2 className="text-3xl font-bold text-gray-900">
               {gymnast.firstName} {gymnast.lastName}
             </h2>
+            <p className="text-gray-800 text-lg mt-1">Level {gymnast.level}</p>
+            <p className="text-gray-800">Birthday: {gymnast.birthday}</p>
+          </div>
 
-            <p className="mb-2">
-              <strong>Birthday:</strong> {gymnast.birthday}
-            </p>
-            <p className="mb-4">
-              <strong>Level:</strong> {gymnast.level}
-            </p>
-
-            {/* Guardians */}
-            <div className="space-y-4">
-              {gymnast.guardians.map((g, idx) => (
-                <div key={idx} className="border-l-2 pl-3 border-primary/40">
-                  <p className="flex items-center gap-2 font-medium text-gray-800">
-                    <Users size={16} /> {g.name}
+          {/* Guardians */}
+          <div className="space-y-4">
+            {gymnast.guardians.map((guardian: any, index: number) => (
+              <motion.div
+                key={index}
+                className="border rounded-lg p-4"
+                style={{ backgroundColor: "#fff9d6" }}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.05 }}
+              >
+                <h3 className="font-semibold text-lg text-gray-900">{guardian.name}</h3>
+                <p className="text-gray-800">📞 {guardian.cell}</p>
+                {guardian.email && (
+                  <p className="text-gray-800">
+                    ✉️{" "}
+                    <a
+                      href={`mailto:${guardian.email}`}
+                      className="text-blue-800 font-medium hover:underline"
+                    >
+                      {guardian.email}
+                    </a>
                   </p>
-                  {g.cell && (
-                    <p className="flex items-center gap-2">
-                      <Phone size={16} className="text-primary" /> {g.cell}
-                    </p>
-                  )}
-                  {g.email && (
-                    <p className="flex items-center gap-2">
-                      <Mail size={16} className="text-primary" /> {g.email}
-                    </p>
-                  )}
-                </div>
-              ))}
-            </div>
-          </motion.div>
+                )}
+              </motion.div>
+            ))}
+          </div>
         </motion.div>
-      )}
+      </motion.div>
     </AnimatePresence>
   );
 }
